@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - Ovyra.ai</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --text-color: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent-color: #58a6ff;
+            --border-color: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Sesli Okuma Butonu */
+        .audio-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .audio-btn:hover {
+            border-color: var(--accent-color);
+            color: #fff;
+            background-color: rgba(88, 166, 255, 0.05);
+        }
+
+        .audio-btn.playing {
+            border-color: #ff7b72;
+            color: #ff7b72;
+            background-color: rgba(255, 123, 114, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            padding-top: 20px; /* Buton için alan */
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            margin-top: 15px;
+            color: #fff;
+        }
+
+        .intro {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #f0f6fc;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: "•";
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 1.8rem;
+            line-height: 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .contact-box {
+            background-color: rgba(88, 166, 255, 0.1);
+            border: 1px dashed var(--accent-color);
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .contact-box a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-box a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button class="audio-btn" id="audioBtn" onclick="toggleSpeech()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="audioIcon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <span id="btnText">Sesli Dinle</span>
+        </button>
+
+        <header>
+            <a href="#" class="logo">Ovyra<span>.ai</span></a>
+            <h1>HAKKIMIZDA</h1>
+        </header>
+
+        <main id="playableContent">
+            <p class="intro">Ovyra.ai, kullanıcıların yalnızca birkaç kelime, kısa bir cümle veya akılda kalan şarkı sözleriyle müzik bulabilmesini sağlayan semantik tabanlı bir yapay zeka platformudur.</p>
+
+            <section>
+                <p>Geleneksel müzik arama sistemlerinin aksine Ovyra.ai, yalnızca birebir eşleşme mantığıyla çalışmaz. Sistem, kullanıcı tarafından girilen kelimeleri anlamsal olarak analiz ederek en doğru şarkı sonuçlarını sunmayı hedefler.</p>
+                <p>Platformun temel amacı, insanların akıllarında kalan parçaları hızlı, doğru un modern bir yöntemle bulabilmesini sağlamaktır.</p>
+            </section>
+
+            <section>
+                <h2>ALTYAPI VE TEKNOLOJİ</h2>
+                <p>Ovyra.ai sürekli gelişen bir altyapıya sahiptir. Sistem performansı, eşleşme doğruluğu ve kullanıcı deneyimi düzenli olarak optimize edilmektedir.</p>
+                <p>Platform içerisinde kullanılan veri işleme sistemleri; şarkı sözleri, kelime ilişkileri ve semantik eşleşme mantıkları üzerinden çalışmaktadır. Amaç yalnızca veri eşleşmesi yapmak değil, anlam odaklı bir müzik arama deneyimi oluşturmaktır.</p>
+                <p>Ovyra.ai sade, hızlı ve modern bir kullanıcı deneyimi sunmayı hedefler. Platform tasarımından altyapısına kadar tüm sistem, minimum karmaşıklık ve maksimum erişilebilirlik anlayışıyla geliştirilmektedir.</p>
+            </section>
+
+            <section>
+                <h2>GELECEK HEDEFLERİ</h2>
+                <p>Gelecekte Ovyra.ai aşağıdaki teknolojiler ile platformunu geliştirmeye devam edecektir:</p>
+                <ul>
+                    <li>Daha gelişmiş semantik analiz sistemleri,</li>
+                    <li>Daha hızlı eşleşme motorları,</li>
+                    <li>Genişletilmiş müzik veri altyapısı,</li>
+                    <li>Gelişmiş yapay zeka destekli öneri sistemleri</li>
+                </ul>
+                <p style="margin-top: 15px;">Ovyra.ai bağımsız bir proje olarak geliştirilmektedir ve sürekli olarak yeni özelliklerle güncellenmektedir.</p>
+                <p>Misyonumuz, müzik aramayı daha doğal, daha hızlı ve daha akıllı hale getirmektir.</p>
+            </section>
+
+            <section>
+                <h2>İLETİŞİM</h2>
+                <p>Bizimle iletişime geçmek için:</p>
+                <div class="contact-box">
+                    <strong>Destek E-postası:</strong><br>
+                    <a href="mailto:ovyraai+AboutUs@gmail.com">ovyraai+destek@gmail.com</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Ovyra.ai. Tüm hakları saklıdır.</p>
+        </footer>
+    </div>
+
+    <script>
+        let synth = window.speechSynthesis;
+        let utterance = null;
+        let isPlaying = false;
+
+        function toggleSpeech() {
+            const btn = document.getElementById('audioBtn');
+            const btnText = document.getElementById('btnText');
+            const icon = document.getElementById('audioIcon');
+
+            if (isPlaying) {
+                // Eğer çalıyorsa durdur
+                synth.cancel();
+                isPlaying = false;
+                btn.classList.remove('playing');
+                btnText.innerText = "Sesli Dinle";
+                icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+            } else {
+                // Çalmıyorsa metni topla ve oku
+                const textToRead = document.getElementById('playableContent').innerText;
+                utterance = new SpeechSynthesisUtterance(textToRead);
+                
+                // En doğal Türkçe akışkan yapay zeka seslerini filtrele
+                const voices = synth.getVoices();
+                const naturalTurkishVoice = voices.find(voice => 
+                    voice.lang === 'tr-TR' && (voice.name.includes('Google') || voice.name.includes('Natural') || voice.name.includes('Standard-A'))
+                ) || voices.find(voice => voice.lang === 'tr-TR');
+
+                if (naturalTurkishVoice) {
+                    utterance.voice = naturalTurkishVoice;
+                }
+
+                // Akışkanlık ayarları
+                utterance.rate = 1.0;  // Doğal konuşma hızı
+                utterance.pitch = 1.0; // Doğal ses tonu
+
+                utterance.onend = () => {
+                    isPlaying = false;
+                    btn.classList.remove('playing');
+                    btnText.innerText = "Sesli Dinle";
+                    icon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>';
+                };
+
+                synth.speak(utterance);
+                isPlaying = true;
+                btn.classList.add('playing');
+                btnText.innerText = "Durdur";
+                icon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+            }
+        }
+
+        // Tarayıcı sesleri arkada yüklerken hazır olması için tetikleme
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = () => {};
+        }
+    </script>
+</body>
+</html>
